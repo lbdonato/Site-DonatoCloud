@@ -124,3 +124,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
     finePointer.addEventListener('change', update);
   }
 })();
+
+/* Header fixo: estado "rolado" */
+(() => {
+  const header = document.querySelector('header');
+  if (!header) return;
+  let ticking = false;
+  const sync = () => { header.classList.toggle('is-scrolled', scrollY > 8); ticking = false; };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+  sync();
+})();
